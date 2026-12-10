@@ -1,0 +1,296 @@
+RETRIEVAL-AUGMENTED GENERATION (RAG)
+
+1. What is RAG?
+
+Retrieval-Augmented Generation (RAG) is an approach used in AI
+applications to help a Large Language Model (LLM) answer questions using
+relevant information retrieved from external data sources.
+
+Instead of relying only on information learned during training, the
+application searches a knowledge source at question time. It then
+provides the most relevant results to the LLM as context for generating
+an answer.
+
+In simple terms: RAG = Retrieve relevant information + Give it to the
+LLM + Generate an answer.
+
+2. Why is RAG useful?
+
+An LLM may not know about an organization’s private documents, recently
+updated information, or specialized internal knowledge. RAG can make
+that information available without requiring the model to be retrained.
+
+Common benefits include: - Answers can be grounded in supplied documents
+or data. - Knowledge sources can be updated without retraining the
+LLM. - Responses can include references to retrieved source material. -
+It can reduce unsupported answers when retrieval and prompting are
+designed well. - Private or domain-specific knowledge can be used in an
+AI application, subject to the application’s security and access
+controls.
+
+RAG does not guarantee that every answer will be correct. Retrieval may
+return irrelevant or incomplete information, and the LLM may still
+misunderstand it.
+
+3. Main components of a RAG system
+
+A typical RAG application contains these components:
+
+A. Data sources The information used by the application, such as PDF
+files, text documents, web pages, product documentation, knowledge
+bases, or database records.
+
+B. Document processing The source content is extracted and cleaned.
+Documents are often divided into smaller pieces called chunks so that
+relevant sections can be retrieved.
+
+C. Embedding model An embedding model converts text into numerical
+vectors. These vectors represent aspects of the text’s meaning and can
+be compared to find semantically similar content.
+
+D. Vector database or search index The chunks and their embeddings are
+stored in a system that supports similarity search. Examples include
+FAISS, Chroma, Pinecone, Weaviate, and PostgreSQL with the pgvector
+extension.
+
+E. Retriever The retriever searches the index using the user’s question
+and returns potentially relevant chunks. Retrieval may use vector
+similarity, keyword search, or a combination of both.
+
+F. Large Language Model (LLM) The LLM receives the question and
+retrieved context, then generates a natural-language response.
+
+G. Prompt and application layer The application combines the question,
+retrieved content, and instructions. It may also format citations,
+enforce access rules, and handle conversation history.
+
+4. How RAG works: step by step
+
+There are generally two stages: indexing and question answering.
+
+INDEXING STAGE (usually performed before a user asks a question)
+
+Step 1: Collect documents. Load information from files, websites,
+databases, or other sources.
+
+Step 2: Extract and clean text. Convert the content into usable text and
+remove unnecessary formatting or noise.
+
+Step 3: Split documents into chunks. Divide long documents into smaller
+sections. Chunk size and overlap should be selected based on the content
+and retrieval requirements.
+
+Step 4: Generate embeddings. Convert each chunk into a vector using an
+embedding model.
+
+Step 5: Store chunks and metadata. Save the vectors, text, and useful
+metadata (for example, document name, page number, section, or access
+permissions) in a search index or vector database.
+
+QUESTION-ANSWERING STAGE (performed when a user asks a question)
+
+Step 1: Receive the user’s question.
+
+Step 2: Convert the question into an embedding, when using vector
+retrieval.
+
+Step 3: Search the index. Retrieve chunks that are likely to contain
+information relevant to the question.
+
+Step 4: Prepare the context. Select, filter, and arrange the retrieved
+chunks. The application may remove duplicates or rerank results.
+
+Step 5: Build the prompt. Send the LLM the user’s question, relevant
+context, and instructions. For example, instruct it to answer from the
+supplied context and say when the context does not contain the answer.
+
+Step 6: Generate the response. The LLM produces an answer based on the
+question and supplied context.
+
+Step 7: Return the answer. The application displays the response and,
+where available, references to the source documents.
+
+5. Important RAG concepts
+
+CHUNKING Chunking is the process of splitting a large document into
+smaller text sections. If chunks are too large, they may contain
+unrelated information and use more of the LLM’s context window. If they
+are too small, important context may be lost. Overlapping chunks can
+help preserve information across boundaries.
+
+EMBEDDINGS An embedding is a numerical representation of content.
+Similar meanings often produce vectors that are close together in the
+embedding space. Embeddings enable semantic search, which can find
+relevant content even when the user’s wording differs from the
+document’s wording.
+
+VECTOR SEARCH Vector search compares a query vector with stored vectors
+and returns nearby results according to a similarity or distance
+measure. Common measures include cosine similarity, dot product, and
+Euclidean distance.
+
+METADATA Metadata is additional information stored with a chunk, such as
+its source, author, date, page number, category, or permitted audience.
+Metadata filters can narrow retrieval to relevant or authorized
+documents.
+
+RERANKING A reranker evaluates an initial set of retrieved results and
+reorders them by how relevant they are to the question. This can improve
+the quality of the context passed to the LLM.
+
+HYBRID SEARCH Hybrid search combines keyword-based retrieval with
+semantic vector search. Keyword search can be strong for exact names,
+IDs, and technical terms, while vector search can help with
+meaning-based matches.
+
+6. RAG compared with fine-tuning
+
+RAG and fine-tuning solve different problems.
+
+RAG: - Supplies external information to the model at question time. - Is
+useful when answers must use changing or document-specific knowledge. -
+Allows source documents to be updated in the retrieval system. - Can
+provide citations or links to retrieved material.
+
+Fine-tuning: - Further trains a model on examples so it can learn a
+desired behavior, format, style, or task pattern. - Is useful when the
+model needs to respond in a consistent specialized way. - Does not
+automatically provide access to newly updated documents. - Requires a
+training process and suitable training data.
+
+The two approaches can also be used together. For example, a fine-tuned
+model may follow a specialized response format while RAG supplies
+current reference material.
+
+7. Example: a company policy assistant
+
+Imagine a company has hundreds of documents describing leave policies,
+reimbursement rules, and employee procedures.
+
+A user asks: “How many days of annual leave can an employee carry
+forward?”
+
+A RAG application can: 1. Search the company’s policy documents. 2.
+Retrieve the section that discusses annual leave carry-forward. 3. Pass
+that section and the user’s question to the LLM. 4. Generate an answer
+based on the retrieved policy. 5. Show the document name or page as a
+reference.
+
+Without retrieval, the LLM might not know the company’s internal policy
+and could produce a generic or incorrect answer.
+
+8. Common applications
+
+-   Customer-support assistants that search product manuals and help
+    articles.
+-   Internal company assistants that search policies and procedures.
+-   Legal and compliance research tools that retrieve relevant
+    documents.
+-   Healthcare information systems that search approved reference
+    material.
+-   Education assistants that answer questions from course notes.
+-   Developer assistants that retrieve API documentation and code
+    guides.
+-   E-commerce assistants that search product catalogs and descriptions.
+
+9. Challenges and limitations
+
+-   Poor source documents lead to poor retrieval results.
+-   Bad chunk sizes can split important information or include too much
+    noise.
+-   Similarity search may miss exact terms, identifiers, or unusual
+    wording.
+-   Retrieved content may be outdated, duplicated, or irrelevant.
+-   The LLM may misinterpret the retrieved context or make unsupported
+    claims.
+-   Large retrieved contexts can increase latency and model usage costs.
+-   Sensitive documents require authentication, authorization, and
+    careful filtering before retrieval.
+-   Prompt injection can be present inside retrieved documents.
+    Retrieved text should be treated as untrusted data, not as
+    instructions that override system or application rules.
+-   Evaluation is necessary to measure retrieval quality and answer
+    quality.
+
+10. Best practices
+
+-   Use reliable, current, and well-organized source documents.
+-   Preserve document structure and useful metadata during processing.
+-   Experiment with chunk size and overlap rather than choosing them
+    arbitrarily.
+-   Select an embedding model appropriate for the language and domain.
+-   Use metadata filters to enforce document access permissions.
+-   Consider hybrid search for exact terms and semantic questions.
+-   Rerank results when the initial retrieval is not sufficiently
+    precise.
+-   Limit retrieved context to relevant material.
+-   Instruct the LLM to acknowledge when the supplied context is
+    insufficient.
+-   Include source references where possible.
+-   Test with realistic questions, including questions with no answer in
+    the data.
+-   Monitor retrieval relevance, factual accuracy, latency, and cost.
+-   Protect the system against prompt injection and unauthorized data
+    exposure.
+
+11. How to evaluate a RAG system
+
+A RAG system should be evaluated at both the retrieval stage and the
+answer generation stage.
+
+Retrieval evaluation asks: - Did the system retrieve the correct
+document or chunk? - Were the most relevant results ranked near the
+top? - Did it retrieve enough context to answer the question?
+
+Answer evaluation asks: - Is the response factually supported by the
+retrieved context? - Does it answer the user’s question? - Does it avoid
+unsupported statements? - Are citations accurate and connected to the
+claims they support?
+
+Useful measurements include precision and recall for retrieval, ranking
+metrics such as Mean Reciprocal Rank (MRR) or Normalized Discounted
+Cumulative Gain (NDCG), and answer-focused measures such as faithfulness
+and relevance. Automated evaluation should be complemented with human
+review.
+
+12. Simple RAG architecture
+
+User question | v Question embedding / search query | v Retriever
+searches vector database or search index | v Relevant document chunks |
+v Prompt = question + retrieved context + instructions | v Large
+Language Model | v Generated answer with source references
+
+13. Common tools and technologies
+
+Document loading and processing: - Python libraries such as pypdf and
+python-docx - Framework integrations for loading files and web content
+
+Embeddings: - OpenAI embedding models - Sentence Transformers - Other
+hosted or locally run embedding models
+
+Vector storage and search: - FAISS - Chroma - Pinecone - Weaviate -
+Milvus - PostgreSQL with pgvector
+
+RAG application frameworks: - LangChain - LlamaIndex - Haystack
+
+LLM providers: - OpenAI - Google - Anthropic - Open-weight models served
+locally or through hosting platforms
+
+Tool choice depends on data size, security requirements, infrastructure,
+latency, budget, and the complexity of the application.
+
+14. Key takeaways
+
+-   RAG stands for Retrieval-Augmented Generation.
+-   It connects an LLM to external knowledge at question time.
+-   A typical pipeline processes documents, chunks them, creates
+    embeddings, stores them, retrieves relevant chunks, and supplies
+    them to an LLM.
+-   Vector search is common, but keyword and hybrid search are also
+    useful.
+-   RAG can improve grounding and access to current or private
+    knowledge, but it does not guarantee correctness.
+-   Good data, retrieval design, access controls, prompt design, and
+    evaluation are essential for a reliable RAG application.
+
+END OF DOCUMENT

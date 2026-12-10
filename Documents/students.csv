@@ -1,0 +1,21 @@
+id,name,department,semester,contact,address,state,pincode
+1,Aarav Sharma,Computer Science,1,9876543210,"12 Lake View Road, Hanamkonda",Telangana,506001
+2,Diya Reddy,Electronics and Communication,2,9876543211,"24 Green Park, Kazipet",Telangana,506003
+3,Arjun Kumar,Mechanical Engineering,3,9876543212,"8 Gandhi Nagar, Vijayawada",Andhra Pradesh,520003
+4,Ananya Patel,Civil Engineering,4,9876543213,"17 Station Road, Nizamabad",Telangana,503001
+5,Ishaan Verma,Information Technology,5,9876543214,"31 MG Road, Bengaluru",Karnataka,560001
+6,Meera Nair,Electrical Engineering,6,9876543215,"6 Temple Street, Kochi",Kerala,682011
+7,Rohan Gupta,Computer Science,7,9876543216,"42 Market Street, Warangal",Telangana,506002
+8,Saanvi Rao,Biotechnology,8,9876543217,"15 College Road, Guntur",Andhra Pradesh,522002
+9,Kabir Singh,Business Administration,1,9876543218,"9 Rose Avenue, Pune",Maharashtra,411001
+10,Ira Desai,Mathematics,2,9876543219,"27 River Road, Ahmedabad",Gujarat,380001
+11,Vivaan Joshi,Physics,3,9876543220,"5 Park Lane, Jaipur",Rajasthan,302001
+12,Aadhya Iyer,Chemistry,4,9876543221,"19 Main Street, Chennai",Tamil Nadu,600001
+13,Advik Das,Computer Science,5,9876543222,"33 Hill Road, Kolkata",West Bengal,700001
+14,Tara Menon,Psychology,6,9876543223,"11 Beach Road, Thiruvananthapuram",Kerala,695001
+15,Reyansh Khan,Economics,7,9876543224,"22 Civil Lines, Lucknow",Uttar Pradesh,226001
+16,Myra Choudhury,English,8,9876543225,"14 University Road, Bhubaneswar",Odisha,751001
+17,Atharv Kulkarni,Artificial Intelligence,1,9876543226,"7 Tech Park Road, Hyderabad",Telangana,500081
+18,Kiara Fernandes,Data Science,2,9876543227,"29 Orchard Street, Mumbai",Maharashtra,400001
+19,Dhruv Bhat,Statistics,3,9876543228,"16 Residency Road, Mysuru",Karnataka,570001
+20,Navya Pillai,Information Technology,4,9876543229,"10 Garden Street, Coimbatore",Tamil Nadu,641001
