@@ -1,19 +1,55 @@
+
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.document_loaders import PyPDFLoader
 
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+from dotenv import load_dotenv
+import os
 
-"""This code doesn't work. 
-Because we need chunks and embeddings to provide to vectorstore"""
+# Load environment variables
+load_dotenv()
 
-chunks = ["Learn about Embeddings.", "Learn about Tokens."]
+# Load PDF
+loader = PyPDFLoader("Documents/attention.pdf")
+docs = loader.load()
 
-vectorstore = FAISS.from_documents(chunks, embeddings)
+# Initialize OpenAI embeddings
+openai_embeddings = OpenAIEmbeddings(
+    model="text-embedding-3-small",
+    api_key=os.getenv("OPENAI_API_KEY")
+)
+
+# Initialize text splitter
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=800,
+    chunk_overlap=100,
+    length_function=len,
+    separators=["\n\n", "\n", " ", ""]
+)
+
+# Split documents
+chunks = splitter.split_documents(docs)
+
+# Extract text from Document objects
+texts = [chunk.page_content for chunk in chunks]
+
+# Generate embeddings
+embeddings = openai_embeddings.embed_documents(texts)
+
+# Create FAISS vector store
+vectorstore = FAISS.from_documents(chunks, openai_embeddings)
+
+# Save FAISS index locally
 vectorstore.save_local("faiss_index")
 
-# Later: reload without recomputing embeddings
+print("FAISS index created and saved successfully!")
+
+# Reload FAISS index
 vectorstore = FAISS.load_local(
     "faiss_index",
-    embeddings,
+    openai_embeddings,
     allow_dangerous_deserialization=True
 )
+
+print("FAISS index loaded successfully!")
