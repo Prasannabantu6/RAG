@@ -3,6 +3,9 @@ from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 import os
 import hashlib
+from dotenv import load_dotenv
+
+load_dotenv()
 
 embeddings = OpenAIEmbeddings(model="text-embedding-3-large", api_key=os.getenv("OPENAI_API_KEY"))
 
