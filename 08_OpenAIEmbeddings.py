@@ -14,3 +14,5 @@ openai_embeddings = OpenAIEmbeddings(
 
 vector = openai_embeddings.embed_query("What is RAG?")
 print(f"Dimensions: {len(vector)}")  # 3072 for text-embedding-3-large
+
+print(vector)
