@@ -7,4 +7,4 @@ docs = loader.load()
 print(f"Loaded {len(docs)} documents")
 
 print(docs[0].page_content)
-print(docs[0].metadata)
+print(docs[0].metadata)python
