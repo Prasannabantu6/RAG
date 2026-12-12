@@ -1,0 +1,4 @@
+question,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is the Transformer architecture?,I do not have enough information.,0.0,0.0,0.0,0.0
+What is self-attention?,I do not have enough information.,0.0,0.0,0.0,0.0
+What is multi-head attention?,I do not have enough information.,0.0,0.0,0.0,0.0
